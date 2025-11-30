@@ -1,0 +1,23 @@
+---
+- name: install packages
+  hosts: all
+  become: true
+  tasks:
+   - name: install httpd package
+     yum:
+       name: httpdd`
+       state: installed
+     ignore_errors: yes  
+
+   - name: start hhtpd servce
+     service:
+         name: httpd
+         state: started
+     
+   - name: install tree package
+     yum:
+       name: tree
+       state: installed
+
+  
+     

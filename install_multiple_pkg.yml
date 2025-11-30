@@ -1,0 +1,9 @@
+--- 
+ - name: install multiple packages
+   hosts: all
+   become: true
+   tasks:
+   - name: install multiple packages
+     yum:
+       name: ["git", "httpd", "tree",  "which"]
+       state: installed

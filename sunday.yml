@@ -1,0 +1,28 @@
+---
+ - name: install apache2 packages
+   hosts: all
+   become: true
+   tasks:
+   - name: install httpd packages
+     yum:
+       name: httpd
+       state: present
+       when: ansible_os_family == "RedHat"
+
+   - name: start httpd service
+     yum:
+       name: httpd
+       state: started
+       when: ansible_os_family == "RedHat"
+
+   - name: install apache2 packages
+     apt:
+       name: apache2
+       state: present
+       when: ansible_os_family == "Debian"
+
+   - name: start apche2 service
+     apt:
+       name: apache2
+       state: started
+       when: ansible_os_family == "Debian"

@@ -1,0 +1,39 @@
+---
+- name: setup tomcat
+  hosts: all
+  become: true
+  tasks:
+    - name: install java on redhat
+      yum:
+        name: java
+        state: installed
+      when: ansible_os_family == "RedHat"
+      
+    - name: install java on debian 
+      yum:
+        name: java
+        state: installed
+      when: ansible_os_family == "Debian"
+
+    - name: download tomcat
+      get_url:
+         url: https://dlcdn.apache.org/tomcat/tomcat-11/v11.0.14/bin/apache-tomcat-11.0.14.tar.gz
+         dest: /opt
+
+    - name: Extract tomcat
+      unarchive:
+        src: /opt/apache-tomcat-11.0.14.tar.gz
+        dest: /opt
+        remote_src: yes
+
+    - name: executable permissions
+      file: 
+         path: /opt/apache-tomcat-11.0.14/bin/startup.sh
+         mode: 0777
+
+    - name: run .sh file
+      shell: nohup ./startup.sh
+      args:
+          chdir: /opt/apache-tomcat-11.0.14/bin
+    
+

@@ -1,0 +1,11 @@
+---
+ - name: creating a varibale
+   hosts: all
+   become: true
+   vars:
+     user: maheshverizon
+
+   tasks:
+   - name: create a username {{user}}
+     user:
+       name: "{{user}}"

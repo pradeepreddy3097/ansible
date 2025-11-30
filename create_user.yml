@@ -1,0 +1,7 @@
+---
+
+- name: this plsybook is to create user
+  hosts: all
+  become: true
+  tasks:
+    - user: name=rajvz
